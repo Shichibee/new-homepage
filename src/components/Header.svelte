@@ -9,9 +9,9 @@
   }
 
   const navLinks: NavLink[] = [
+    { name: 'HOME', href: '/' },
     { name: 'Posts', href: '/posts' },
     { name: 'Projects', href: '/projects' },
-    { name: 'Appearances', href: '/appearances' },
     { name: 'About', href: '/about' },
   ];
 </script>

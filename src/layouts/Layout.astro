@@ -145,7 +145,14 @@ const gaScript = `
 
     <ClientRouter fallback="swap" />
     <base href={SITE.base} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
   </head>
+
   <body class="bg-background text-foreground min-h-screen">
     {
       isGTM && (
@@ -167,5 +174,9 @@ const gaScript = `
       <Footer />
       <SearchModal client:idle />
     </div>
-  </body>
+  </body><style is:global>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif !important;
+    }
+  </style>
 </html>

@@ -1,6 +1,4 @@
-# I'm {author}, developer and designer.
+# <span>Shichibee</span>
 
-Building premium web experiences with Astro, Svelte, and Tailwind.
-Focused on performance, aesthetics, and clean code.
-
-I am currently working on open-source tools and sharing my journey through writing.
+「好き」と「技術」を掛け合わせたい大学生！！！
+やりたいことが多すぎて、いつも頭の中がアップデート中…！

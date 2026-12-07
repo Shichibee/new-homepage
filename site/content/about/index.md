@@ -1,9 +1,89 @@
 ---
-title: "I'm Astronaut, a software designer and entrepreneur."
+title: 'About'
 ---
 
-I've been obsessed with computers since I was a kid, though I didn't start coding until I was in my late teens. I'm a self-taught developer who loves the intersection of design and technology.
+## 基本の情報
 
-Currently, I'm building **Spaceship**, a modern blog template that combines the power of Astro 5, Svelte 5, and Tailwind 4. This project is my attempt at creating a perfect balance between performance and developer experience.
+- **名前:** Shichibee
+- **所属:** 電気通信大学 情報理工学域 Ⅰ類 メディア情報学プログラム 2024年度入学
+- **生年月日:** 2005年6月20日（O型）
+- **出身:** 埼玉県
+- **現在地:** 好きと好奇心に技術を掛け合わせるべく、メディア情報学・Web・ゲーム制作・グラフィックなどを幅広く勉強・格闘中。
 
-Beyond work, I'm an avid reader, amateur astronomer, and coffee enthusiast. I believe that the best products are built at the intersection of curiosity and craftsmanship.
+## 所有資格等
+
+- 英検2級
+- タイピング技能検定 8級
+- 昆布検定
+- カレーパン検定
+- スポーツチャンバラ小太刀、長剣3級(二度とやらん)
+
+## 🎨 Communities
+
+初心者からスタートして、気づけば「動く場所」がたくさん。
+
+### 📸 写真研究部
+
+2025～26年度部長もしていました。
+愛機の **Canon EOS R6** や、フィルムカメラの **Canon EOS Kiss 7** と格闘中。まだまだカメラは修行の身です。街歩きや旅先で直感にビビッときたエモい光景・瞬間を切り取っています。
+
+### 🎮 ゲーム制作サークル（x680x0同好会）
+
+**Unity / C#** を勉強中。3年生としてそろそろ「初心者」を脱却して一本しっかり形にしたいところ。個人制作のモチベーションと日々せめぎ合っています。
+
+### ⚔️ スポーツチャンバラ同好会
+
+運動不足解消＆爽快感を求めて活動中。公式戦は全敗記録を更新中ですが、打たれ強さと粘り強さには自信があります！サークルの雰囲気が大好きで、稽古後のご飯と雑談でしょっちゅう帰宅が遅くなります。
+
+## 💻 Skills & Tools
+
+### Languages
+
+- **C:** 大学の実験や講義で格闘中。「基本って感じだな」と思いつつ理解を深めています
+- **C#:** Unityでのゲーム制作で勉強中
+- **HTML / CSS / JavaScript:** 中学時代のScratchからのステップアップで触り始め、このポートフォリオやWebサイト制作で奮闘中
+- **Java:** 大学の講義で習得。大学3年の2週間のインターンシップではJava、SQL、SpringBootによるシステム開発を体験しました。実務レベルで使うとなると本当に難しいです。
+- **Python:** 今後必要になる場面に向けてキャッチアップしたい言語
+
+### Hardware
+
+- **Main PC:** Lenovo IdeaPad Slim 5 Gen 10 (14型OLED AMD) / ルナグレー
+- **Smartphone:** FCNT arrows Alpha（Android。3ボタンナビゲーション派）
+
+### Software & Environment
+
+- **Gemini:** 大学生無料プランの餌食に...。学習・コーディング・アイデア出しの相棒
+- **ChatGPT:** ここぞというときにGeminiのセカンドオピニオンとして利用しています。
+- **VS Code:** 日常の開発・LaTeXレポート執筆の拠点
+- **Obsidian:** Markdownで授業ノートや日々の思考を整理するナレッジベース
+- **Inkscape & ibisPaint:** スポチャンの広報ビラ制作、ベクターイラスト、画像処理など
+- **Unity:** 3D・2Dゲーム制作のメインツール
+
+## 📂 Interests & Archives
+
+### 🏃 Activities（ライフワーク）
+
+<!-- - [**徒歩＆スタンプラリーの記録**](/walking): 50km越えの山手線一周ウォークや駅スタンプ収集 -->
+
+- **徒歩＆スタンプラリーの記録:** 50km越えの山手線一周ウォークや駅スタンプ収集
+- **献血ルーム巡り:** 都内・関東の献血ルーム巡礼
+- **山登り＆週末小旅行:** 身軽に自然や街へ出かけるショートトリップ
+- **断捨離:** 物理の部屋もデジタルのファイルもスッキリさせるのが快感
+
+<!-- ### 🍱 Gourmet（胃袋の記録）
+- **ラーメン探訪:** 調布エリアを中心にこってり系や地元店を開拓中 -->
+
+### 🎧 Culture & Creative（感性）
+
+- <a href="/music" class="font-bold text-[#043c78] dark:text-[#00b3ff] hover:underline">Music ↗</a>: 星野源、Tele、TOMOO、Official髭男dism、藤井風、お風呂と街灯など
+- <a href="/camera" class="font-bold text-[#043c78] dark:text-[#00b3ff] hover:underline">Camera ↗</a>: EOS R6 / EOS Kiss 7 / 機材へのこだわり
+<!-- - [**Comic**](/comic): 約束のネバーランド、僕とロボコ、ドラゴンボール、WIND BREAKER、普通の軽音部
+- [**Game**](/game): マリオ、Minecraft、ゼルダ、ポケモン / いま一番熱いのはPokémon Sleep💤 -->
+- **Comic:** 約束のネバーランド、僕とロボコ、ドラゴンボール、WIND BREAKER、普通の軽音部
+- **Game:** マリオ、Minecraft、ゼルダ、ポケモン / いま一番熱いのはPokémon Sleep💤
+
+### 🔥 Future & Mission
+
+- [ ] **大学院進学:** メディア情報学の領域をさらに深く掘り下げる。というのは建前でとにかく就職を先延ばししたい。
+- [ ] **資格取得:** TOEICスコアアップ、応用情報技術者試験、色彩検定への挑戦。どれも書も使っただけになりがち
+- [ ] **個人開発:** ポケモン相性クイズゲーム、自分専用音楽プレーヤーの完成、お写んぽアプリ(まだ構想段階)など、色々作りたいものが多いです

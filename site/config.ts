@@ -51,24 +51,22 @@ export interface SiteConfig {
 }
 
 export const SITE: SiteConfig = {
-  author: 'Astronaut',
-  desc: 'Developer and designer building premium web experiences.',
-  title: 'Spaceship',
-  ogImage: 'og.png',
-  lang: 'en-US',
+  author: 'Shichibee',
+  desc: 'Shichibeeのポートフォリオサイトです。',
+  title: 'Shichibee’s Page',
+  ogImage: 'newShichibee.png',
+  lang: 'ja-JP',
   base: '/',
   website: 'https://spaceship-one.vercel.app',
   social: {
-    x: 'https://x.com/astronaut',
-    github: 'https://github.com/astronaut',
-    telegram: 'https://t.me/astronaut',
-    facebook: 'https://facebook.com/astronaut',
+    X: 'https://x.com/joyjoy_7shichi7',
+    GitHub: 'https://github.com/Shichibee',
+    note: 'https://note.com/700million_yen',
   },
   googleAnalyticsId: '', // Example: 'G-XXXXXXXXXX'
-  homeHeroDescription:
-    'Building premium web experiences with Astro, Svelte, and Tailwind. Focused on performance, aesthetics, and clean code. I am currently working on open-source tools and sharing my journey through writing.',
-  blogDescription: 'A collection of thoughts, tutorials, and general web discovery.',
-  projectsDescription: 'Things I’ve built that I’m proud of. Many of them are open-source.',
+  homeHeroDescription: '',
+  blogDescription: '学んだことや日常の記録など、気ままに書いています。',
+  projectsDescription: 'これまでに制作したゲームや作品の一覧です。',
 
   // Homepage post counts
   featuredPostsCount: 3,
@@ -82,7 +80,7 @@ export const SITE: SiteConfig = {
 
   // CTA (Call-to-Action) block for blog posts
   cta: {
-    enabled: true,
+    enabled: false,
     filePath: 'site/cta.md',
   },
 

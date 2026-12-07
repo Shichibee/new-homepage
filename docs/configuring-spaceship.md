@@ -33,10 +33,10 @@ export const SITE: SiteConfig = {
 
 ```typescript
 social: {
-  x: 'https://x.com/yourusername',
-  github: 'https://github.com/yourusername',
-  telegram: 'https://t.me/yourusername',
-  facebook: 'https://facebook.com/yourusername',
+  X: 'https://x.com/joyjoy_7shichi7',
+  Github: 'https://github.com/Shichibee',
+　note: 'https://note.com/700million_yen',
+  Scratch: 'https://scratch.mit.edu/users/jimimi/',
 }
 ```
 

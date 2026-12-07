@@ -9,9 +9,9 @@ interface NavLink {
 }
 
 const navLinks: NavLink[] = [
+  { name: 'Home', href: '/' },
   { name: 'Posts', href: '/posts' },
   { name: 'Projects', href: '/projects' },
-  { name: 'Appearances', href: '/appearances' },
   { name: 'About', href: '/about' },
 ];
 ---
@@ -22,7 +22,7 @@ const navLinks: NavLink[] = [
   <div class="flex items-center justify-between w-full lg:w-auto">
     <a
       href="/"
-      class="text-xl sm:text-2xl font-black tracking-normal text-foreground transition-all no-underline hover:text-primary whitespace-nowrap"
+      class="site-title text-xl sm:text-2xl font-black tracking-normal transition-all no-underline whitespace-nowrap"
     >
       {SITE.title}
     </a>
@@ -52,3 +52,23 @@ const navLinks: NavLink[] = [
     </div>
   </nav>
 </header>
+
+<style>
+  /* 1. ライトモード（普段） */
+  .site-title {
+    color: #043c78;
+  }
+  /* 2. ライトモード（マウスを乗せたとき） */
+  .site-title:hover {
+    color: #0095d9;
+  }
+
+  /* 3. ダークモード（普段） */
+  :global(.dark) .site-title {
+    color: #00b3ff;
+  }
+  /* 4. ダークモード（マウスを乗せたとき） */
+  :global(.dark) .site-title:hover {
+    color: #0095d9; /* ライトモードと同じ色に揃える！ */
+  }
+</style>

@@ -1,205 +1,205 @@
-This guide covers everything you need to know about creating and publishing blog posts in Spaceship.
+このガイドでは、Spaceshipでのブログ記事の作成と公開について、知っておくべきことをすべて解説します。
 
-## Creating a New Post
+## 新しい投稿を作成する
 
-Posts are stored in `site/content/posts/` as Markdown (`.md`) or MDX (`.mdx`) files.
+投稿は、`site/content/posts/` ディレクトリに Markdown (`.md`) または MDX (`.mdx`) ファイルとして保存されます。
 
-### File Naming
+### ファイル名の付け方
 
-- Use kebab-case: `my-awesome-post.md`
-- File name becomes the URL slug: `/posts/my-awesome-post`
-- Files starting with `_` are ignored
+- ケバブケースを使用: `my-awesome-post.md`
+- ファイル名がURLのスラッグになります: `/posts/my-awesome-post`
+- `_` で始まるファイルは無視されます
 
-### Basic Post Structure
+### 基本的な投稿構造
 
 ```markdown
 ---
-title: 'Your Post Title'
-description: 'A brief description for SEO and previews'
+title: '投稿のタイトル'
+description: 'SEOとプレビュー用の短い説明'
 pubDate: 2026-02-01
 tags: ['astro', 'svelte', 'tutorial']
 ---
 
-Your content goes here in Markdown or MDX format.
+ここにMarkdownまたはMDX形式でコンテンツを書きます。
 ```
 
-## Frontmatter Options
+## フロントマターのオプション
 
-### Required Fields
+### 必須フィールド
 
-- **title**: Post title (string)
-- **description**: Brief description for SEO and social sharing (string)
-- **pubDate**: Publication date (YYYY-MM-DD format)
+- **title**: 投稿のタイトル (文字列)
+- **description**: SEOとソーシャルシェア用の短い説明 (文字列)
+- **pubDate**: 公開日 (YYYY-MM-DD 形式)
 
-### Optional Fields
+### 任意のフィールド
 
-- **tags**: Array of tags (default: `["others"]`)
+- **tags**: タグの配列 (デフォルト: `["others"]`)
 
   ```yaml
   tags: ['astro', 'svelte', 'tutorial']
   ```
 
-- **featured**: Mark post as featured on homepage (boolean, default: false)
+- **featured**: ホームページに「注目記事」として表示するかどうか (真偽値, デフォルト: false)
 
   ```yaml
   featured: true
   ```
 
-- **draft**: Mark post as draft (boolean, default: false)
+- **draft**: 下書きとしてマークするかどうか (真偽値, デフォルト: false)
 
   ```yaml
   draft: true
   ```
 
-  **Draft posts behavior:**
-  - **Development**: Visible with a "DRAFT" badge
-  - **Production**: Hidden completely
+  **下書き投稿の挙動:**
+  - **開発環境**: "DRAFT" バッジ付きで表示される
+  - **本番環境**: 完全に非表示になる
 
-- **updatedDate**: Last update date (YYYY-MM-DD format)
+- **updatedDate**: 最終更新日 (YYYY-MM-DD 形式)
 
   ```yaml
   updatedDate: 2026-02-05
   ```
 
-- **ogImage**: Custom Open Graph image path (string)
+- **ogImage**: カスタムOpen Graph画像へのパス (文字列)
 
   ```yaml
   ogImage: '/images/custom-og.png'
   ```
 
-- **canonicalURL**: Canonical URL for cross-posted content (string)
+- **canonicalURL**: クロスポストされたコンテンツの正規URL (文字列)
 
   ```yaml
   canonicalURL: 'https://example.com/original-post'
   ```
 
-- **showCTA**: Show/hide CTA block (boolean, default: true)
+- **showCTA**: CTAブロックを表示/非表示にする (真偽値, デフォルト: true)
 
   ```yaml
   showCTA: false
   ```
 
-- **showComments**: Show/hide comments section (boolean, default: true)
+- **showComments**: コメントセクションを表示/非表示にする (真偽値, デフォルト: true)
 
   ```yaml
   showComments: false
   ```
 
-- **series**: Group posts into a series (object)
+- **series**: 投稿をシリーズにグループ化する (オブジェクト)
   ```yaml
   series:
     id: 'astro-guide'
     order: 1
   ```
 
-## Draft Posts & Publication Date Filtering
+## 下書き投稿と公開日によるフィルタリング
 
-Spaceship supports two ways to control post visibility:
+Spaceshipは、投稿の表示・非表示を制御する2つの方法をサポートしています:
 
-### Draft Mode
+### 下書きモード
 
-Mark posts as drafts to hide them in production:
+本番環境で非表示にするために、投稿を下書きとしてマークします:
 
 ```yaml
 draft: true
 ```
 
-**Behavior:**
+**挙動:**
 
-- **Development** (`pnpm dev`): Draft posts are visible with a yellow "DRAFT" badge
-- **Production** (`pnpm build`): Draft posts are completely hidden
+- **開発環境** (`pnpm dev`): 下書き投稿は黄色の "DRAFT" バッジ付きで表示されます
+- **本番環境** (`pnpm build`): 下書き投稿は完全に非表示になります
 
-**Perfect for:**
+**こんな時に最適:**
 
-- Work-in-progress posts
-- Posts awaiting review
-- Unfinished content
+- 作業中の投稿
+- レビュー待ちの投稿
+- 未完成のコンテンツ
 
-### Future-Dated Posts
+### 未来の日付の投稿
 
-Posts with **future publication dates** behave differently based on environment:
-
-```yaml
-pubDate: 2026-03-15 # Future date
-```
-
-**Behavior:**
-
-- **Development** (`pnpm dev`): All posts visible, regardless of date
-- **Production** (`pnpm build`): Only posts with `pubDate <= today` are shown
-
-**Perfect for:**
-
-- Scheduling posts for future publication
-- Planning content calendar
-- Time-sensitive announcements
-
-### Combined Approach
-
-You can use both approaches together:
+**未来の公開日**を持つ投稿は、環境によって挙動が異なります:
 
 ```yaml
-draft: true # Hide in production
-pubDate: 2026-03-15 # Schedule for future
+pubDate: 2026-03-15 # 未来の日付
 ```
 
-This post will:
+**挙動:**
 
-- Show in development with "DRAFT" badge
-- Remain hidden in production until March 15, 2026
-- Automatically publish on that date (if `draft: false` is set)
+- **開発環境** (`pnpm dev`): 日付に関わらず、すべての投稿が表示されます
+- **本番環境** (`pnpm build`): `pubDate <= 今日` の投稿のみが表示されます
 
-## Working with Images
+**こんな時に最適:**
 
-### Local Images
+- 将来の公開に向けた投稿のスケジュール設定
+- コンテンツカレンダーの計画
+- 時間制限のある発表
 
-Store images in `src/assets/` and import them:
+### 組み合わせたアプローチ
+
+両方のアプローチを一緒に使用できます:
+
+```yaml
+draft: true # 本番環境で非表示
+pubDate: 2026-03-15 # 将来の日付でスケジュール
+```
+
+この投稿は:
+
+- 開発環境では "DRAFT" バッジ付きで表示されます
+- 本番環境では2026年3月15日まで非表示のままになります
+- その日付になると自動的に公開されます（`draft: false` に設定されている場合）
+
+## 画像の扱い方
+
+### ローカル画像
+
+`src/assets/` に画像を保存し、インポートします:
 
 ```mdx
 ---
-title: 'Post with Images'
+title: '画像の入った投稿'
 ---
 
 import myImage from '@/assets/my-image.png';
 import { Image } from 'astro:assets';
 
-<Image src={myImage} alt="Description" />
+<Image src={myImage} alt="説明" />
 ```
 
-### Public Images
+### パブリック画像
 
-Place images in `public/images/` and reference directly:
+`public/images/` に画像を配置し、直接参照します:
 
 ```markdown
-![Alt text](/images/my-image.png)
+![代替テキスト](/images/my-image.png)
 ```
 
-### Remote Images
+### リモート画像
 
 ```markdown
-![Alt text](https://example.com/image.png)
+![代替テキスト](https://example.com/image.png)
 ```
 
-### Image Optimization Tips
+### 画像最適化のヒント
 
-1. **Use WebP or AVIF** for better compression
-2. **Optimize before upload** - use tools like ImageOptim or Squoosh
-3. **Use descriptive alt text** for accessibility and SEO
-4. **Consider lazy loading** for performance
+1. **WebP または AVIF を使用する**: より良い圧縮率のために
+2. **アップロード前に最適化する**: ImageOptim や Squoosh などのツールを使用する
+3. **説明的な alt テキストを使用する**: アクセシビリティとSEOのために
+4. **遅延読み込み（Lazy loading）を検討する**: パフォーマンスのために
 
-## Working with Files
+## ファイルの扱い方
 
-### Downloadable Files
+### ダウンロード可能なファイル
 
-Place files in `public/files/` and link to them:
+`public/files/` にファイルを配置し、リンクします:
 
 ```markdown
-[Download PDF](/files/my-document.pdf)
+[PDFをダウンロード](/files/my-document.pdf)
 ```
 
-### Code Files
+### コードファイル
 
-For syntax-highlighted code snippets:
+シンタックスハイライト付きのコードスニペットの場合:
 
 ````markdown
 ```javascript
@@ -209,15 +209,15 @@ function hello() {
 ```
 ````
 
-Or import and display code files using MDX.
+または、MDXを使用してコードファイルをインポートして表示します。
 
-## Series Posts
+## シリーズ投稿
 
-Create a series of related posts:
+関連する投稿のシリーズを作成します:
 
 ```yaml
 ---
-title: 'Getting Started with Astro - Part 1'
+title: 'Astro入門 - パート1'
 series:
   id: 'astro-guide'
   order: 1
@@ -226,24 +226,24 @@ series:
 
 ```yaml
 ---
-title: 'Getting Started with Astro - Part 2'
+title: 'Astro入門 - パート2'
 series:
   id: 'astro-guide'
   order: 2
 ---
 ```
 
-All posts in the same series will show navigation links other.
+同じシリーズ内のすべての投稿には、相互へのナビゲーションリンクが表示されます。
 
-## Multi-language Posts
+## 多言語投稿
 
-If you have translations of the same post, you can link them together to allow readers to switch languages.
+同じ投稿の翻訳版がある場合、それらをリンクして読者が言語を切り替えられるようにできます。
 
-1. **Create separate files** for each language (e.g., `my-post-en.md` and `my-post-ru.md`).
-2. **Explicitly set the `slug`** for each post to ensure stable URLs.
-3. **Add `translatedPosts`** map to the frontmatter of each post, linking language codes to the slugs of the translations.
+1. 各言語用に**別々のファイルを作成**します（例: `my-post-en.md` と `my-post-ru.md`）。
+2. URLを安定させるために、各投稿の **`slug` を明示的に設定**します。
+3. **`translatedPosts`** マップを各投稿のフロントマターに追加し、言語コードと翻訳版のスラッグを紐付けます。
 
-**English Post (`my-post-en.md`):**
+**投稿（英語） (`my-post-en.md`):**
 
 ```yaml
 ---
@@ -255,7 +255,7 @@ translatedPosts:
 ---
 ```
 
-**Russian Post (`my-post-ru.md`):**
+**投稿（ロシア語） (`my-post-ru.md`):**
 
 ```yaml
 ---
@@ -267,17 +267,17 @@ translatedPosts:
 ---
 ```
 
-This will automatically display an "Available in: 🇷🇺 RU" link on the English post, and "Available in: 🇺🇸 EN" on the Russian post.
+これにより、英語の投稿には "Available in: 🇷🇺 RU" リンクが、ロシア語の投稿には "Available in: 🇺🇸 EN" リンクが自動的に表示されます。
 
-## Advanced Features
+## 高度な機能
 
-### MDX Support
+### MDX サポート
 
-Use `.mdx` extension to import components:
+コンポーネントをインポートするには `.mdx` 拡張子を使用します:
 
 ```mdx
 ---
-title: 'Interactive Post'
+title: 'インタラクティブな投稿'
 ---
 
 import MyComponent from '@/components/MyComponent.svelte';
@@ -285,61 +285,61 @@ import MyComponent from '@/components/MyComponent.svelte';
 <MyComponent client:load />
 ```
 
-### Custom CTA
+### カスタム CTA
 
-The CTA (Call-to-Action) block at the end of posts is customizable via `site/cta.md`. To disable it for a specific post:
+投稿の最後にある CTA (Call-to-Action) ブロックは `site/cta.md` でカスタマイズ可能です。特定の投稿で無効にするには:
 
 ```yaml
 showCTA: false
 ```
 
-### Comments
+### コメント
 
-Comments (via Giscus) can be disabled per post:
+コメント (Giscus経由) は投稿ごとに無効にできます:
 
 ```yaml
 showComments: false
 ```
 
-## SEO Best Practices
+## SEO ベストプラクティス
 
-1. **Write descriptive titles** (50-60 characters)
-2. **Craft compelling descriptions** (150-160 characters)
-3. **Use relevant tags** (3-5 tags per post)
-4. **Add alt text to images**
-5. **Use heading hierarchy** (H1 → H2 → H3)
-6. **Include internal links** to related posts
-7. **Set canonical URLs** for cross-posted content
+1. **説明的なタイトルを書く** (50-60文字)
+2. **魅力的な説明文を作成する** (150-160文字)
+3. **関連するタグを使用する** (投稿ごとに3-5個)
+4. **画像に alt テキストを追加する**
+5. **見出しの階層構造を使用する** (H1 → H2 → H3)
+6. **関連記事への内部リンクを含める**
+7. **Canonical URL（正規URL）を設定する**: クロスポストされたコンテンツの場合
 
-## Publishing Workflow
+## 公開ワークフロー
 
-1. **Create post** in `site/content/posts/`
-2. **Add frontmatter** with required fields
-3. **Write content** in Markdown/MDX
-4. **Test locally** with `pnpm dev`
-5. **Preview at** `http://localhost:4321/posts/your-post-slug`
-6. **Commit and push** to deploy
+1. `site/content/posts/` に **投稿を作成** する
+2. フロントマターに **必須フィールドを追加** する
+3. Markdown/MDX で **コンテンツを書く**
+4. `pnpm dev` で **ローカルでテスト** する
+5. `http://localhost:4321/posts/your-post-slug` で **プレビュー** する
+6. デプロイするために **コミットしてプッシュ** する
 
-## Quick Reference
+## クイックリファレンス
 
-### Minimal Post
+### 最小限の投稿
 
 ```markdown
 ---
 title: 'Hello World'
-description: 'My first post'
+description: '私の最初の投稿'
 pubDate: 2026-02-01
 ---
 
 Hello, World!
 ```
 
-### Full-Featured Post
+### フル機能の投稿
 
 ```markdown
 ---
-title: 'Complete Guide to Astro'
-description: 'Everything you need to know about Astro framework'
+title: 'Astro完全ガイド'
+description: 'Astroフレームワークについて知っておくべきことすべて'
 pubDate: 2026-02-01
 updatedDate: 2026-02-05
 tags: ['astro', 'tutorial', 'web-development']
@@ -350,9 +350,9 @@ series:
   order: 1
 ---
 
-Content here...
+ここにコンテンツ...
 ```
 
 ---
 
-**Pro Tip:** Use the VSCode frontmatter snippet to quickly create post templates!
+**Pro Tip:** VSCodeのフロントマター用スニペットを使って、投稿テンプレートを素早く作成しましょう！

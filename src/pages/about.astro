@@ -8,8 +8,18 @@ import { getBreadcrumbSchema } from '@/lib/schemas';
 const schema = getBreadcrumbSchema([
   { name: 'About', url: new URL('/about', Astro.site).toString() },
 ]);
-import { Image } from 'astro:assets';
-import profilePhoto from '@/site-assets/profile_photo.png';
+
+// ★ ここにキャラ画像のパスを追加していくだけで自動ループします
+const charaImages = [
+  '/chara/0_normal.png',
+  '/chara/2_sing.png',
+  '/chara/4_food.png',
+  '/chara/5_Camera.png',
+  '/chara/6_PC.png',
+  '/chara/11_art.png',
+];
+// PCの広い画面でもループが途切れないように3回繰り返して1セットにする
+const marqueeSet = [...charaImages, ...charaImages, ...charaImages];
 
 // Social icons mapping
 const socialIcons = {
@@ -45,28 +55,26 @@ const aboutTitle =
 >
   <Breadcrumbs items={[{ name: 'About', href: '/about' }]} />
 
-  <div class="flex flex-col lg:flex-row gap-8 lg:gap-10">
-    <!-- Left Sidebar: Profile + Social -->
-    <aside class="flex-shrink-0 lg:w-64 space-y-6">
-      <!-- Profile Photo -->
-      <div class="w-full aspect-square">
-        <Image
-          src={profilePhoto}
-          alt={SITE.author}
-          width={400}
-          height={400}
-          widths={[200, 400, 800]}
-          sizes="(max-width: 1024px) 100vw, 256px"
-          class="w-full h-full object-cover rounded-2xl border-2 border-border shadow-xl"
-        />
-      </div>
+  <!-- 無限横スクロール -->
+  <div
+    class="w-full overflow-hidden py-3 sm:py-4 mb-6 sm:mb-8 border-y border-border/40 bg-secondary/10 rounded-xl"
+  >
+    <div class="flex w-max animate-marquee gap-8 sm:gap-12 hover:[animation-play-state:paused]">
+      {/* 前半50% */}
+      {marqueeSet.map((src) => <img src={src} alt="" class="h-16 sm:h-20 w-auto object-contain" />)}
+      {/* 後半50%（シームレスに繋げるための複製） */}
+      {marqueeSet.map((src) => <img src={src} alt="" class="h-16 sm:h-20 w-auto object-contain" />)}
+    </div>
+  </div>
 
-      <!-- Connect Section -->
+  <div class="flex flex-col lg:flex-row gap-6 lg:gap-10">
+    <!-- Left Sidebar: Social (Connect) -->
+    <aside class="flex-shrink-0 lg:w-64 space-y-6">
       <div>
         <h2 class="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
           Connect
         </h2>
-        <div class="space-y-1">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1">
           {
             Object.entries(SITE.social).map(([name, url]) => (
               <a
@@ -90,7 +98,7 @@ const aboutTitle =
                   />
                 </div>
                 <div class="flex-1 min-w-0">
-                  <div class="font-medium text-sm text-foreground capitalize leading-tight">
+                  <div class="font-medium text-sm text-foreground capitalize leading-tight truncate">
                     {name}
                   </div>
                 </div>
@@ -104,7 +112,7 @@ const aboutTitle =
                   stroke-width="2"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                  class="text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0"
+                  class="text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0 hidden lg:block"
                 >
                   <path d="M7 7h10v10" />
                   <path d="M7 17 17 7" />
@@ -119,13 +127,138 @@ const aboutTitle =
     <!-- Right Content: Bio -->
     <div class="flex-1 min-w-0">
       <h1
-        class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground leading-[1.1] mb-6"
+        class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground leading-[1.15] mb-6 sm:mb-8"
       >
         {aboutTitle}
       </h1>
-      <article class="prose max-w-none text-muted-foreground">
+      <article class="prose prose-sm sm:prose-base max-w-none text-muted-foreground about-prose">
         {Content ? <Content /> : <p>Loading content...</p>}
       </article>
     </div>
   </div>
 </Layout>
+
+<style>
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 35s linear infinite;
+  }
+</style>
+
+<style is:global>
+  /* 区切り線（---）の上下の余白をスッキリさせる */
+  .about-prose hr {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-prose hr + h2 {
+    margin-top: 0.5rem;
+  }
+
+  /* 見出し（##）※今度こそ確実に下線が出ます */
+  .about-prose h2 {
+    margin-top: 2.25rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid var(--color-border, color-mix(in srgb, currentColor 20%, transparent));
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* 小見出し（###） */
+  .about-prose h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  /* さらに下の見出し（####） */
+  .about-prose h4 {
+    margin-top: 1.2rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .about-prose p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .about-prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-prose li {
+    padding-left: 0;
+    margin-top: 0.35rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* バッジ表示 */
+  .about-prose .badges ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .about-prose .badges li {
+    margin: 0;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    background-color: var(--color-secondary, color-mix(in srgb, currentColor 8%, transparent));
+    border: 1px solid var(--color-border, color-mix(in srgb, currentColor 20%, transparent));
+  }
+
+  /* 画面幅が広いとき（タブレット・PC以上） */
+  @media (min-width: 640px) {
+    .about-prose h2 {
+      margin-top: 2.75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.5rem;
+      font-size: 1.5rem;
+    }
+
+    .about-prose h3 {
+      margin-top: 1.75rem;
+      margin-bottom: 0.7rem;
+      font-size: 1.15rem;
+    }
+
+    .about-prose h4 {
+      font-size: 1.05rem;
+    }
+
+    .about-prose p,
+    .about-prose li {
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .about-prose .badges ul {
+      gap: 0.5rem;
+    }
+
+    .about-prose .badges li {
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+    }
+  }
+</style>

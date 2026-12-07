@@ -1,0 +1,49 @@
+---
+import Layout from './Layout.astro';
+
+const { frontmatter } = Astro.props;
+// frontmatterに breadcrumb があればそれを使い、なければタイトルを大文字で表示
+const breadcrumbName = frontmatter?.breadcrumb || 'CAMERA';
+---
+
+<Layout title={frontmatter?.title || 'Page'}>
+  <main class="py-8 sm:py-12 max-w-3xl mx-auto px-4 sm:px-0">
+    <!-- パンくずリスト -->
+    <nav
+      class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground mb-8"
+    >
+      <a href="/" class="hover:text-foreground transition-colors no-underline text-muted-foreground"
+        >HOME</a
+      >
+      <span class="opacity-40">/</span>
+      <a
+        href="/about"
+        class="hover:text-foreground transition-colors no-underline text-muted-foreground">ABOUT</a
+      >
+      <span class="opacity-40">/</span>
+      <span class="text-foreground">{breadcrumbName}</span>
+    </nav>
+
+    <article class="prose dark:prose-invert max-w-none">
+      <slot />
+    </article>
+  </main>
+</Layout>
+
+<style is:global>
+  /* /camera や /music などの見出し（##）に下線を引く */
+  .prose h2 {
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid var(--color-border, color-mix(in srgb, currentColor 20%, transparent));
+  }
+
+  /* 区切り線（---）の上下の余白もスッキリさせる */
+  .prose hr {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .prose hr + h2 {
+    margin-top: 0.5rem;
+  }
+</style>

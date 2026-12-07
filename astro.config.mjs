@@ -55,6 +55,7 @@ export default defineConfig({
     },
     remarkPlugins: [remarkEmoji],
     rehypePlugins: [
+	/*
       rehypeSlug,
       [
         rehypeAutolinkHeadings,
@@ -70,6 +71,7 @@ export default defineConfig({
           },
         },
       ],
+	  */
       [
         rehypeExternalLinks,
         {

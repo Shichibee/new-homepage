@@ -10,6 +10,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.date(),
+    noteUrl: z.string().optional(),
     slug: z.string().optional(),
     updatedDate: z.date().optional(),
     tags: z.array(z.string()).default(['others']),
@@ -19,7 +20,7 @@ const posts = defineCollection({
     canonicalURL: z.string().url().optional(),
     showCTA: z.boolean().default(true),
     showComments: z.boolean().default(true),
-    lang: z.string().default('en'),
+    lang: z.string().default('ja'),
     series: z
       .object({
         id: z.string(),
@@ -41,28 +42,12 @@ const projects = defineCollection({
     link: z.string().url().optional(),
     github: z.string().url().optional(),
     tags: z.array(z.string()).default([]),
-    types: z.array(z.enum(['commercial', 'open-source', 'social'])).default([]),
+    types: z.array(
+      z.enum(['commercial', 'open-source', 'social', 'team-project', 'academic', 'personal'])
+    ),
     image: z.string().optional(),
     order: z.number().default(0),
-    directLink: z.boolean().default(false).optional(),
-  }),
-});
-
-const appearances = defineCollection({
-  loader: glob({
-    pattern: ['**/*.{md,mdx}', '!**/_*'],
-    base: './site/content/appearances',
-  }),
-  schema: z.object({
-    title: z.string(),
-    event: z.string(),
-    date: z.date(),
-    type: z.enum(['talk', 'podcast', 'article', 'workshop', 'video']),
-    media: z.enum(['video', 'audio', 'text']).optional(),
-    link: z.string().url(),
-    description: z.string().optional(),
-    lang: z.string().default('en'),
-    duration: z.string().optional(),
+    directLink: z.boolean().default(false),
   }),
 });
 
@@ -76,4 +61,4 @@ const about = defineCollection({
   }),
 });
 
-export const collections = { posts, projects, appearances, about };
+export const collections = { posts, projects, about };
