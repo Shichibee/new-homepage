@@ -23,7 +23,7 @@ interface Props {
 
 const { title, description, ogImage, lang, schema } = Astro.props;
 const pageLang = lang || SITE.lang;
-const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const pageTitle = title ? `${title} | ${SITE.author}` : `${SITE.author} | Home`;
 const pageDescription = description || SITE.desc;
 const pageOgImage = new URL(ogImage || SITE.ogImage, Astro.site);
 

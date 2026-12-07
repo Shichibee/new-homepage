@@ -2,6 +2,8 @@
 title: 'About'
 ---
 
+import SkillShowcase from '@/components/SkillShowcase.svelte';
+
 ## 基本の情報
 
 - **名前:** Shichibee
@@ -12,11 +14,15 @@ title: 'About'
 
 ## 所有資格等
 
-- 英検2級
-- タイピング技能検定 8級
-- 昆布検定
-- カレーパン検定
-- スポーツチャンバラ小太刀、長剣3級(二度とやらん)
+<div class="badges">
+
+- 🔤英検2級
+- ⌨️タイピング技能検定 8級
+- 🌿昆布検定
+- 🥖🍛カレーパン検定
+- ⚔️スポーツチャンバラ小太刀、長剣3級(二度とやらん)
+
+</div>
 
 ## 🎨 Communities
 
@@ -37,48 +43,30 @@ title: 'About'
 
 ## 💻 Skills & Tools
 
-### Languages
-
-- **C:** 大学の実験や講義で格闘中。「基本って感じだな」と思いつつ理解を深めています
-- **C#:** Unityでのゲーム制作で勉強中
-- **HTML / CSS / JavaScript:** 中学時代のScratchからのステップアップで触り始め、このポートフォリオやWebサイト制作で奮闘中
-- **Java:** 大学の講義で習得。大学3年の2週間のインターンシップではJava、SQL、SpringBootによるシステム開発を体験しました。実務レベルで使うとなると本当に難しいです。
-- **Python:** 今後必要になる場面に向けてキャッチアップしたい言語
+<SkillShowcase client:load />
 
 ### Hardware
 
 - **Main PC:** Lenovo IdeaPad Slim 5 Gen 10 (14型OLED AMD) / ルナグレー
 - **Smartphone:** FCNT arrows Alpha（Android。3ボタンナビゲーション派）
 
-### Software & Environment
-
-- **Gemini:** 大学生無料プランの餌食に...。学習・コーディング・アイデア出しの相棒
-- **ChatGPT:** ここぞというときにGeminiのセカンドオピニオンとして利用しています。
-- **VS Code:** 日常の開発・LaTeXレポート執筆の拠点
-- **Obsidian:** Markdownで授業ノートや日々の思考を整理するナレッジベース
-- **Inkscape & ibisPaint:** スポチャンの広報ビラ制作、ベクターイラスト、画像処理など
-- **Unity:** 3D・2Dゲーム制作のメインツール
-
 ## 📂 Interests & Archives
 
 ### 🏃 Activities（ライフワーク）
 
-<!-- - [**徒歩＆スタンプラリーの記録**](/walking): 50km越えの山手線一周ウォークや駅スタンプ収集 -->
+{/* - [**徒歩＆スタンプラリーの記録**](/walking): 50km越えの山手線一周ウォークや駅スタンプ収集 */}
 
 - **徒歩＆スタンプラリーの記録:** 50km越えの山手線一周ウォークや駅スタンプ収集
 - **献血ルーム巡り:** 都内・関東の献血ルーム巡礼
 - **山登り＆週末小旅行:** 身軽に自然や街へ出かけるショートトリップ
 - **断捨離:** 物理の部屋もデジタルのファイルもスッキリさせるのが快感
 
-<!-- ### 🍱 Gourmet（胃袋の記録）
-- **ラーメン探訪:** 調布エリアを中心にこってり系や地元店を開拓中 -->
-
 ### 🎧 Culture & Creative（感性）
 
 - <a href="/music" class="font-bold text-[#043c78] dark:text-[#00b3ff] hover:underline">Music ↗</a>: 星野源、Tele、TOMOO、Official髭男dism、藤井風、お風呂と街灯など
 - <a href="/camera" class="font-bold text-[#043c78] dark:text-[#00b3ff] hover:underline">Camera ↗</a>: EOS R6 / EOS Kiss 7 / 機材へのこだわり
-<!-- - [**Comic**](/comic): 約束のネバーランド、僕とロボコ、ドラゴンボール、WIND BREAKER、普通の軽音部
-- [**Game**](/game): マリオ、Minecraft、ゼルダ、ポケモン / いま一番熱いのはPokémon Sleep💤 -->
+{/* - [**Comic**](/comic): 約束のネバーランド、僕とロボコ、ドラゴンボール、WIND BREAKER、普通の軽音部*/}
+{/*- [**Game**](/game): マリオ、Minecraft、ゼルダ、ポケモン / いま一番熱いのはPokémon Sleep💤 */}
 - **Comic:** 約束のネバーランド、僕とロボコ、ドラゴンボール、WIND BREAKER、普通の軽音部
 - **Game:** マリオ、Minecraft、ゼルダ、ポケモン / いま一番熱いのはPokémon Sleep💤
 

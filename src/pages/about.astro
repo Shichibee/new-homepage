@@ -21,6 +21,12 @@ const charaImages = [
 // PCの広い画面でもループが途切れないように3回繰り返して1セットにする
 const marqueeSet = [...charaImages, ...charaImages, ...charaImages];
 
+// ★ About上部にさりげなく並べるショートカットリンク（増やすときはここに追加）
+const quickLinks = [
+  { name: 'Music', href: '/music', emoji: '🎧' },
+  { name: 'Camera', href: '/camera', emoji: '📷' },
+];
+
 // Social icons mapping
 const socialIcons = {
   x: '<path d="M4 4l11.733 16h4.267l-11.733-16zM4 20l6.768-6.768m2.46-2.46l6.772-6.772"/>',
@@ -49,7 +55,7 @@ const aboutTitle =
 ---
 
 <Layout
-  title={`About | ${SITE.author}`}
+  title={'About'}
   description={`Learn more about ${SITE.author}, a developer and designer focused on building premium web experiences.`}
   schema={schema}
 >
@@ -126,11 +132,31 @@ const aboutTitle =
 
     <!-- Right Content: Bio -->
     <div class="flex-1 min-w-0">
-      <h1
-        class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground leading-[1.15] mb-6 sm:mb-8"
-      >
-        {aboutTitle}
-      </h1>
+      <div class="mb-6 sm:mb-8">
+        <h1
+          class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-foreground leading-[1.15] mb-3"
+        >
+          {aboutTitle}
+        </h1>
+
+        {/* さりげないショートカットリンク */}
+        <nav aria-label="Favorite pages" class="flex flex-wrap items-center gap-2">
+          {
+            quickLinks.map((item) => (
+              <a
+                href={item.href}
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-secondary/40 text-muted-foreground border border-border/60 hover:bg-secondary hover:text-foreground hover:border-border transition-all no-underline group"
+              >
+                <span>{item.emoji}</span>
+                <span>{item.name}</span>
+                <span class="text-[11px] opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                  ↗
+                </span>
+              </a>
+            ))
+          }
+        </nav>
+      </div>
       <article class="prose prose-sm sm:prose-base max-w-none text-muted-foreground about-prose">
         {Content ? <Content /> : <p>Loading content...</p>}
       </article>
