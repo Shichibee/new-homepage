@@ -2,8 +2,17 @@
 import Layout from './Layout.astro';
 
 const { frontmatter } = Astro.props;
-// frontmatterに breadcrumb があればそれを使い、なければタイトルを大文字で表示
-const breadcrumbName = frontmatter?.breadcrumb || 'CAMERA';
+
+const breadcrumbName = frontmatter?.breadcrumb;
+const parentName = frontmatter?.parentName;
+const parentHref = frontmatter?.parentHref;
+
+// 必須項目が書かれていない場合はエラーを出して気づけるようにする
+if (!breadcrumbName || !parentName || !parentHref) {
+  throw new Error(
+    `[PageLayout] frontmatter に breadcrumb, parentName, parentHref をすべて指定してください。（対象: ${frontmatter?.title ?? '不明なページ'}）`
+  );
+}
 ---
 
 <Layout title={frontmatter?.title || 'Page'}>
@@ -17,8 +26,9 @@ const breadcrumbName = frontmatter?.breadcrumb || 'CAMERA';
       >
       <span class="opacity-40">/</span>
       <a
-        href="/about"
-        class="hover:text-foreground transition-colors no-underline text-muted-foreground">ABOUT</a
+        href={parentHref}
+        class="hover:text-foreground transition-colors no-underline text-muted-foreground"
+        >{parentName}</a
       >
       <span class="opacity-40">/</span>
       <span class="text-foreground">{breadcrumbName}</span>

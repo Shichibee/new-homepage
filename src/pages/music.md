@@ -2,6 +2,8 @@
 layout: ../layouts/PageLayout.astro
 title: '好きな音楽'
 breadcrumb: 'MUSIC'
+parentName: 'ABOUT'
+parentHref: '/about'
 ---
 
 <!-- ---

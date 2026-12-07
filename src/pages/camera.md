@@ -2,6 +2,8 @@
 layout: ../layouts/PageLayout.astro
 title: 'カメラ・写真撮影について'
 breadcrumb: 'CAMERA'
+parentName: 'ABOUT'
+parentHref: '/about'
 ---
 
 # カメラ・撮影について
