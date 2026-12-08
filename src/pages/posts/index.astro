@@ -4,6 +4,7 @@ import PostListWithFilter from '@/components/PostListWithFilter.svelte';
 import Breadcrumbs from '@/components/Breadcrumbs.svelte';
 import { getReadTime } from '@/lib/utils/readTime';
 import { getPublishedPosts, getPostSlug } from '@/lib/utils/posts';
+import { fetchOgImage } from '@/lib/utils/ogp';
 import { SITE } from '@/config';
 import { getBreadcrumbSchema } from '@/lib/schemas';
 
@@ -15,12 +16,20 @@ const posts = (await getPublishedPosts()).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-// Svelteコンポーネントへ渡す形にまとめる
-const postItems = posts.map((post) => ({
-  post,
-  slug: getPostSlug(post),
-  readTime: getReadTime(post.body || ''),
-}));
+// 各記事のサムネイルを準備（ogImageがあれば優先、なければnoteUrlから自動取得）
+const postItems = await Promise.all(
+  posts.map(async (post) => {
+    const thumbnail =
+      post.data.ogImage || (post.data.noteUrl ? await fetchOgImage(post.data.noteUrl) : undefined);
+
+    return {
+      post,
+      slug: getPostSlug(post),
+      readTime: getReadTime(post.body || ''),
+      thumbnail,
+    };
+  })
+);
 
 // タグごとの記事数を集計
 const tagCounts = posts.reduce(

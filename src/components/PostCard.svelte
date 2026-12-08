@@ -1,6 +1,5 @@
 <script lang="ts">
   import { formatDate } from '@/lib/utils/date';
-  import { getLangFlag } from '@/lib/utils/lang';
 
   interface Props {
     post: {
@@ -15,120 +14,95 @@
         draft?: boolean;
         lang?: string;
         noteUrl?: string;
+        ogImage?: string;
       };
     };
     readTime: string;
     slug: string;
+    thumbnail?: string;
   }
 
-  let { post, readTime, slug }: Props = $props();
+  let { post, readTime, slug, thumbnail }: Props = $props();
   let postUrl = $derived(post.data.noteUrl ? post.data.noteUrl : `/posts/${slug}`);
   let target = $derived(post.data.noteUrl ? '_blank' : '_self');
   let rel = $derived(post.data.noteUrl ? 'noopener noreferrer' : undefined);
+  let imageSrc = $derived(thumbnail || post.data.ogImage);
 </script>
 
 <article
-  class="group relative -mx-4 px-4 py-3 sm:py-4 rounded-2xl hover:bg-accent transition-all duration-300"
+  class="group relative flex flex-col overflow-hidden rounded-2xl border border-border/60 bg-secondary/20 hover:bg-secondary/40 hover:border-border transition-all duration-300"
 >
-  <div class="flex flex-col gap-1.5">
-    <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
-      <h2 class="text-base sm:text-lg font-black tracking-tight leading-tight">
-        <a href={postUrl} {target} {rel} class="transition-colors no-underline">
-          <span class="absolute -inset-x-0 -inset-y-0 z-20"></span>
-          <span class="relative z-10 text-foreground group-hover:text-primary transition-colors"
-            >{post.data.title}</span
-          >
-        </a>
-      </h2>
+  <!-- サムネイルエリア（16:9） -->
+  <div
+    class="relative aspect-video w-full overflow-hidden bg-secondary/50 border-b border-border/40"
+  >
+    {#if imageSrc}
+      <img
+        src={imageSrc}
+        alt={post.data.title}
+        loading="lazy"
+        class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+      />
+    {:else}
+      <!-- 画像がない記事用のシンプルな背景 -->
+      <div
+        class="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#043c78]/10 via-secondary/40 to-[#00b3ff]/10 p-6 text-center"
+      >
+        <span class="text-sm font-bold text-muted-foreground/70 line-clamp-2">
+          {post.data.title}
+        </span>
+      </div>
+    {/if}
+
+    <!-- note記事のときだけ右上にバッジを表示 -->
+    {#if post.data.noteUrl}
+      <span
+        class="absolute top-2.5 right-2.5 z-10 rounded-md bg-emerald-500/90 px-2 py-0.5 text-[11px] font-bold tracking-wide text-white shadow-sm backdrop-blur-sm"
+      >
+        note ↗
+      </span>
+    {/if}
+  </div>
+
+  <!-- テキストエリア -->
+  <div class="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+    <div class="flex items-center gap-2 text-xs font-medium text-muted-foreground">
       <time
         datetime={post.data.pubDate.toISOString()}
-        class="flex-shrink-0 text-xs font-medium text-muted-foreground tabular-nums uppercase tracking-widest"
+        class="tabular-nums uppercase tracking-wider"
       >
         {formatDate(post.data.pubDate)}
       </time>
+      {#if !post.data.noteUrl}
+        <span class="opacity-40">•</span>
+        <span>{readTime}</span>
+      {/if}
     </div>
 
-    <p
-      class="relative z-10 text-[13px] sm:text-sm leading-relaxed text-muted-foreground line-clamp-2 max-w-[95%]"
-    >
+    <h2 class="text-base sm:text-lg font-black tracking-tight leading-snug">
+      <a href={postUrl} {target} {rel} class="no-underline">
+        <span class="absolute inset-0 z-20"></span>
+        <span
+          class="relative z-10 text-foreground group-hover:text-[#043c78] dark:group-hover:text-[#00b3ff] transition-colors"
+        >
+          {post.data.title}
+        </span>
+      </a>
+    </h2>
+
+    <p class="text-xs sm:text-sm leading-relaxed text-muted-foreground line-clamp-2">
       {post.data.description}
     </p>
 
-    <div
-      class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold uppercase tracking-widest text-muted-foreground mt-1.5"
-    >
-      {#if post.data.featured}
-        <div class="flex items-center gap-1 text-primary">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-3 w-3"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-          >
-            <path
-              d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
-            />
-          </svg>
-          Featured
-        </div>
-        <span class="hidden sm:inline text-border">•</span>
-      {/if}
-
-      {#if post.data.draft}
-        <div class="flex items-center gap-1 text-amber-600 dark:text-amber-400">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-3 w-3"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-              clip-rule="evenodd"
-            />
-          </svg>
-          Draft
-        </div>
-        <span class="hidden sm:inline text-border">•</span>
-      {/if}
-
-      <div class="flex items-center gap-1.5">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-3 w-3"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
+    <!-- タグ一覧 -->
+    <div class="mt-auto pt-2 flex flex-wrap gap-1.5">
+      {#each post.data.tags.slice(0, 4) as tag (tag)}
+        <span
+          class="rounded-md bg-background/80 border border-border/60 px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2.5"
-            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
-        {readTime}
-      </div>
-
-      <span class="hidden sm:inline text-border">•</span>
-
-      <div class="flex gap-3">
-        {#each post.data.tags.slice(0, 3) as tag (tag)}
-          <span class="hover:text-primary transition-colors cursor-pointer">#{tag}</span>
-        {/each}
-      </div>
-
-      {#if post.data.lang && post.data.lang !== 'en'}
-        <span class="hidden sm:inline text-border">•</span>
-        <div
-          class="flex items-center gap-1.5 transition-all cursor-help"
-          title={`Language: ${post.data.lang}`}
-        >
-          <span class="text-sm leading-none">{getLangFlag(post.data.lang)}</span>
-          <span class="text-[10px] opacity-70 uppercase">{post.data.lang}</span>
-        </div>
-      {/if}
+          #{tag}
+        </span>
+      {/each}
     </div>
   </div>
 </article>

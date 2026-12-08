@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import PostCard from '@/components/PostCard.svelte';
 import { getReadTime } from '@/lib/utils/readTime';
 import { getPublishedPosts, getPostSlug } from '@/lib/utils/posts';
+import { fetchOgImage } from '@/lib/utils/ogp';
 import { SITE } from '@/config';
 import { Image } from 'astro:assets';
 import profilePhoto from '@/site-assets/Shichibee.png';
@@ -15,8 +16,27 @@ const posts = (await getPublishedPosts()).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-const featuredPosts = posts.filter((post) => post.data.featured).slice(0, SITE.featuredPostsCount);
-const latestPosts = posts.filter((post) => !post.data.featured).slice(0, SITE.latestPostsCount);
+const rawFeaturedPosts = posts
+  .filter((post) => post.data.featured)
+  .slice(0, SITE.featuredPostsCount);
+const rawLatestPosts = posts.filter((post) => !post.data.featured).slice(0, SITE.latestPostsCount);
+
+// トップページに表示する記事だけサムネイルを取得
+const featuredPosts = await Promise.all(
+  rawFeaturedPosts.map(async (post) => ({
+    post,
+    thumbnail:
+      post.data.ogImage || (post.data.noteUrl ? await fetchOgImage(post.data.noteUrl) : undefined),
+  }))
+);
+
+const latestPosts = await Promise.all(
+  rawLatestPosts.map(async (post) => ({
+    post,
+    thumbnail:
+      post.data.ogImage || (post.data.noteUrl ? await fetchOgImage(post.data.noteUrl) : undefined),
+  }))
+);
 
 const projects = (await getCollection('projects'))
   .sort((a, b) => a.data.order - b.data.order)
@@ -87,9 +107,14 @@ const projects = (await getCollection('projects'))
               See all posts
             </a>
           </div>
-          <div class="grid gap-3 sm:gap-4">
-            {featuredPosts.map((post) => (
-              <PostCard {post} slug={getPostSlug(post)} readTime={getReadTime(post.body || '')} />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {featuredPosts.map(({ post, thumbnail }) => (
+              <PostCard
+                {post}
+                slug={getPostSlug(post)}
+                readTime={getReadTime(post.body || '')}
+                {thumbnail}
+              />
             ))}
           </div>
         </section>
@@ -109,10 +134,15 @@ const projects = (await getCollection('projects'))
           >All Archive</a
         >
       </div>
-      <div class="grid gap-3 sm:gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {
-          latestPosts.map((post) => (
-            <PostCard {post} slug={getPostSlug(post)} readTime={getReadTime(post.body || '')} />
+          latestPosts.map(({ post, thumbnail }) => (
+            <PostCard
+              {post}
+              slug={getPostSlug(post)}
+              readTime={getReadTime(post.body || '')}
+              {thumbnail}
+            />
           ))
         }
       </div>

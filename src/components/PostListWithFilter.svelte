@@ -18,6 +18,7 @@
     };
     slug: string;
     readTime: string;
+    thumbnail?: string;
   }
 
   interface Props {
@@ -98,9 +99,14 @@
           </h2>
           <div class="h-px flex-1 bg-border opacity-60"></div>
         </div>
-        <div class="flex flex-col gap-3 sm:gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {#each yearItems as item (item.post.id)}
-            <PostCard post={item.post} slug={item.slug} readTime={item.readTime} />
+            <PostCard
+              post={item.post}
+              slug={item.slug}
+              readTime={item.readTime}
+              thumbnail={item.thumbnail}
+            />
           {/each}
         </div>
       </section>
