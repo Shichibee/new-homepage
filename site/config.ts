@@ -54,7 +54,7 @@ export const SITE: SiteConfig = {
   author: 'Shichibee',
   desc: 'Shichibeeのポートフォリオサイトです。',
   title: 'Shichibee’s Page',
-  ogImage: 'newShichibee.png',
+  ogImage: 'Shichibee.png',
   lang: 'ja-JP',
   base: '/',
   website: 'https://spaceship-one.vercel.app',
