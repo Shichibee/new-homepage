@@ -1,0 +1,16 @@
+---
+layout: ../layouts/PageLayout.astro
+title: 'Gallery'
+breadcrumb: 'GALLERY'
+parentName: 'PROJECTS'
+parentHref: '/projects'
+---
+
+import PhotoGallery from '@/components/PhotoGallery.svelte';
+
+# Gallery
+
+写真研究部で撮影したスナップや、趣味で描いたイラストたちの展示室です。
+気になる作品をクリックすると、拡大表示と撮影機材・ひとこと解説が見られます！
+
+<PhotoGallery client:load />

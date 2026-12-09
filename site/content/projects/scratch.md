@@ -4,7 +4,7 @@ description: '中学生の時に作った古の作品たちです。良くも悪
 image: '/projects/scratch.png'
 tags: ['scratch']
 types: ['personal']
-order: 70
+order: 1000
 link: '/scratch'
 directLink: true
 ---

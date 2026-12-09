@@ -37,27 +37,46 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
         const projectUrl = hasLink ? project.data.link : `/projects/${project.id}`;
         const target = isExternal ? '_blank' : '_self';
 
+        // 画像・タイトルをクリックしたときのメイン遷移先（作品ページ優先、なければGitHub）
+        const primaryUrl = hasUrl ? projectUrl : project.data.github;
+        const primaryIsExternal = hasUrl ? isExternal : !!project.data.github;
+        const primaryTarget = primaryIsExternal ? '_blank' : '_self';
+
         return (
           <article class="flex flex-col h-full rounded-2xl bg-secondary/30 border border-border/50 hover:bg-secondary/50 hover:border-border transition-all duration-300 group overflow-hidden">
             {/* 1. サムネイル画像エリア */}
-            {project.data.image && (
-              <div class="w-full aspect-video overflow-hidden bg-muted border-b border-border/50">
-                <img
-                  src={project.data.image}
-                  alt={project.data.title}
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-            )}
+            {project.data.image &&
+              (primaryUrl ? (
+                <a
+                  href={primaryUrl}
+                  target={primaryTarget}
+                  rel={primaryIsExternal ? 'noopener noreferrer' : undefined}
+                  class="block w-full aspect-video overflow-hidden bg-muted border-b border-border/50"
+                >
+                  <img
+                    src={project.data.image}
+                    alt={project.data.title}
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </a>
+              ) : (
+                <div class="w-full aspect-video overflow-hidden bg-muted border-b border-border/50">
+                  <img
+                    src={project.data.image}
+                    alt={project.data.title}
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              ))}
 
             {/* 2. カードの中身（テキスト＆フッター） */}
             <div class="flex flex-col flex-1 p-6">
               <div class="flex-1">
-                {hasUrl ? (
+                {primaryUrl ? (
                   <a
-                    href={projectUrl}
-                    target={target}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    href={primaryUrl}
+                    target={primaryTarget}
+                    rel={primaryIsExternal ? 'noopener noreferrer' : undefined}
                     class="no-underline"
                   >
                     <h3 class="text-lg sm:text-xl font-bold leading-tight mb-3 group-hover:text-primary transition-colors">
