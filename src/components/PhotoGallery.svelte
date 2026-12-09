@@ -2,93 +2,9 @@
   import { fade, scale } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
 
-  interface GalleryItem {
-    id: string;
-    title: string;
-    src: string;
-    caption: string;
-    tags: string[];
-    gear?: string;
-    settings?: string;
-    date?: string;
-  }
-
-  // サンプル用のダミー画像（自分の画像に差し替えたら不要になります）
-  const sampleSvg = (label: string, bg1: string, bg2: string) =>
-    `data:image/svg+xml;utf8,${encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bg1}"/>
-            <stop offset="100%" stop-color="${bg2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="800" fill="url(#g)"/>
-        <circle cx="400" cy="360" r="90" fill="white" fill-opacity="0.22"/>
-        <text x="400" y="510" font-family="sans-serif" font-size="32" font-weight="bold" fill="white" text-anchor="middle">${label}</text>
-      </svg>`
-    )}`;
-
-  // ★ 写真コーナーのデータ（/gallery/photo に画像を入れてパスを書き換え）
-  //サンプルは
-  // src: sampleSvg('Photo 01', '#043c78', '#0095d9'),
-  const photoItems: GalleryItem[] = [
-    {
-      id: 'photo-1',
-      title: '',
-      src: '/gallery/photo/IMG_1988.JPG',
-      caption:
-        '高校生の時に撮った写真。山梨県で撮影。雨が降る中、頑張って撮った記憶があります。高校写真展に出展した記憶があるような、ないような。',
-      tags: ['Digital', 'EOS Kiss M2'],
-      gear: 'EOS Kiss M2 / EF-M15-45mm f/3.5-6.3 IS STM',
-      settings: '16mm · F3.5 · 1/250s · ISO 2000',
-      date: '2021.10.31',
-    },
-    {
-      id: 'photo-2',
-      title: '',
-      src: '/gallery/photo/IMG_3475.JPG',
-      caption:
-        '高校の写真部の撮影会で撮影。北浦和公園。たまたま来てくれていた講師の先生にちょっと褒められた記憶がある。高校写真展に出展した。',
-      tags: ['Digital', 'EOS Kiss M2'],
-      gear: 'EOS Kiss M2 / EF-M55-200mm f/4.5-6.3 IS STM',
-      settings: '200mm · F6.3 · 1/1000s · ISO 10000',
-      date: '2022.3.31',
-    },
-
-    {
-      id: 'photo-100',
-      title: 'フィルムカメラの記録',
-      src: sampleSvg('Film Photo 02', '#2b5876', '#4e4376'),
-      caption: '現像が上がってくるまでのワクワク感がたまらない1枚。',
-      tags: ['Film', 'EOS Kiss 7'],
-      gear: 'Canon EOS Kiss 7 / Kodak ColorPlus 200',
-      date: '2026.10',
-    },
-  ];
-
-  // ★ イラストコーナーのデータ/gallery/art に画像を入れてパスを書き換え
-  const illustrationItems: GalleryItem[] = [
-    {
-      id: 'illust-1',
-      title: 'オリジナルちびキャラ',
-      src: sampleSvg('Illustration 01', '#0082c8', '#667db6'),
-      caption: 'Inkscapeで描いたベクターのちびキャライラスト。',
-      tags: ['Vector', 'Inkscape'],
-      gear: 'Inkscape',
-      date: '2026.11',
-    },
-    {
-      id: 'illust-2',
-      title: 'キャラクターイラスト',
-      src: sampleSvg('Illustration 02', '#1d4350', '#a43931'),
-      caption: 'ibisPaintで描いたイラスト。',
-      tags: ['Raster', 'ibisPaint'],
-      gear: 'ibisPaint',
-      date: '2026.11',
-    },
-  ];
-
+  import type { GalleryItem } from '@/data/gallery';
+  import { photoItems } from '@/data/photo';
+  import { illustrationItems } from '@/data/art';
   // セクションごとのタグ集計（多い順）
   function collectTags(list: GalleryItem[]): [string, number][] {
     const counts: Record<string, number> = {};
@@ -113,6 +29,7 @@
 
     return [...list].sort((a, b) => toSortKey(b.date).localeCompare(toSortKey(a.date)));
   }
+
   // 各コーナーの絞り込み状態（null = ALL）
   let selectedPhotoTag = $state<string | null>(null);
   let selectedIllustTag = $state<string | null>(null);
@@ -132,6 +49,16 @@
         : illustrationItems
     )
   );
+
+  // 最初は6枚、もっと見るを押すたびに9枚（3行）ずつ増やす
+  const INITIAL_COUNT = 6;
+  const STEP_COUNT = 9;
+
+  let photoVisibleCount = $state(INITIAL_COUNT);
+  let illustVisibleCount = $state(INITIAL_COUNT);
+
+  let visiblePhotos = $derived(filteredPhotos.slice(0, photoVisibleCount));
+  let visibleIllustrations = $derived(filteredIllustrations.slice(0, illustVisibleCount));
 
   // モーダル（拡大表示）の状態：どのコーナーの何番目を開いているか
   let activeModal = $state<{ section: 'photo' | 'illustration'; index: number } | null>(null);
@@ -181,23 +108,37 @@
 <div class="not-prose my-10 space-y-16">
   <!-- ================= Photo コーナー ================= -->
   <section>
-    <div class="mb-5 flex items-baseline justify-between gap-4 border-b border-border/60 pb-3">
+    <div class="mb-5 flex items-end justify-between gap-4 border-b border-border/60 pb-3">
       <div>
         <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-foreground">Photo</h2>
         <p class="mt-1 text-xs sm:text-sm text-muted-foreground">
-          デジタルやフィルムで撮ったスナップ写真。 撮影データの信憑性は低いです。
+          デジタルやフィルムで撮ったスナップ写真
         </p>
       </div>
-      <span class="text-xs font-bold text-muted-foreground tabular-nums">
-        {filteredPhotos.length} 枚
-      </span>
+      <div class="flex items-center gap-3 shrink-0">
+        {#if photoVisibleCount > INITIAL_COUNT && filteredPhotos.length > INITIAL_COUNT}
+          <button
+            type="button"
+            onclick={() => (photoVisibleCount = INITIAL_COUNT)}
+            class="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-bold text-foreground hover:bg-secondary transition-colors cursor-pointer"
+          >
+            <span>▲ 折りたたむ</span>
+          </button>
+        {/if}
+        <span class="text-xs font-bold text-muted-foreground tabular-nums">
+          {filteredPhotos.length} 枚
+        </span>
+      </div>
     </div>
 
     <!-- Photo用 タグ絞り込み -->
     <div class="mb-6 flex flex-wrap items-center gap-2">
       <button
         type="button"
-        onclick={() => (selectedPhotoTag = null)}
+        onclick={() => {
+          selectedPhotoTag = null;
+          photoVisibleCount = INITIAL_COUNT;
+        }}
         aria-pressed={selectedPhotoTag === null}
         class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
           selectedPhotoTag === null
@@ -213,7 +154,10 @@
         {@const isActive = selectedPhotoTag === tag}
         <button
           type="button"
-          onclick={() => (selectedPhotoTag = isActive ? null : tag)}
+          onclick={() => {
+            selectedPhotoTag = isActive ? null : tag;
+            photoVisibleCount = INITIAL_COUNT;
+          }}
           aria-pressed={isActive}
           class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
             isActive
@@ -229,7 +173,7 @@
 
     <!-- Photo 3×3 タイル -->
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
-      {#each filteredPhotos as item, index (item.id)}
+      {#each visiblePhotos as item, index (item.id)}
         <button
           type="button"
           onclick={() => openModal('photo', index)}
@@ -252,27 +196,68 @@
         </button>
       {/each}
     </div>
+
+    <!-- 下部の もっと見る / 折りたたむ ボタン -->
+    {#if filteredPhotos.length > INITIAL_COUNT}
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        {#if photoVisibleCount < filteredPhotos.length}
+          <button
+            type="button"
+            onclick={() => (photoVisibleCount += STEP_COUNT)}
+            class="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-5 py-2 text-xs sm:text-sm font-bold text-foreground hover:bg-secondary hover:border-[#043c78]/50 dark:hover:border-[#00b3ff]/50 transition-all cursor-pointer"
+          >
+            <span>
+              ▼ もっと見る（あと {filteredPhotos.length - photoVisibleCount} 枚）
+            </span>
+          </button>
+        {/if}
+
+        {#if photoVisibleCount > INITIAL_COUNT}
+          <button
+            type="button"
+            onclick={() => (photoVisibleCount = INITIAL_COUNT)}
+            class="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2 text-xs sm:text-sm font-bold text-muted-foreground hover:bg-secondary hover:text-foreground transition-all cursor-pointer"
+          >
+            <span>▲ 折りたたむ</span>
+          </button>
+        {/if}
+      </div>
+    {/if}
   </section>
 
   <!-- ================= Illustration コーナー ================= -->
   <section>
-    <div class="mb-5 flex items-baseline justify-between gap-4 border-b border-border/60 pb-3">
+    <div class="mb-5 flex items-end justify-between gap-4 border-b border-border/60 pb-3">
       <div>
         <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-foreground">Illustration</h2>
         <p class="mt-1 text-xs sm:text-sm text-muted-foreground">
           InkscapeやibisPaintで描いたイラスト
         </p>
       </div>
-      <span class="text-xs font-bold text-muted-foreground tabular-nums">
-        {filteredIllustrations.length} 枚
-      </span>
+      <div class="flex items-center gap-3 shrink-0">
+        {#if illustVisibleCount > INITIAL_COUNT && filteredIllustrations.length > INITIAL_COUNT}
+          <button
+            type="button"
+            onclick={() => (illustVisibleCount = INITIAL_COUNT)}
+            class="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-bold text-foreground hover:bg-secondary transition-colors cursor-pointer"
+          >
+            <span>▲ 折りたたむ</span>
+          </button>
+        {/if}
+        <span class="text-xs font-bold text-muted-foreground tabular-nums">
+          {filteredIllustrations.length} 枚
+        </span>
+      </div>
     </div>
 
     <!-- Illustration用 タグ絞り込み -->
     <div class="mb-6 flex flex-wrap items-center gap-2">
       <button
         type="button"
-        onclick={() => (selectedIllustTag = null)}
+        onclick={() => {
+          selectedIllustTag = null;
+          illustVisibleCount = INITIAL_COUNT;
+        }}
         aria-pressed={selectedIllustTag === null}
         class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
           selectedIllustTag === null
@@ -288,7 +273,10 @@
         {@const isActive = selectedIllustTag === tag}
         <button
           type="button"
-          onclick={() => (selectedIllustTag = isActive ? null : tag)}
+          onclick={() => {
+            selectedIllustTag = isActive ? null : tag;
+            illustVisibleCount = INITIAL_COUNT;
+          }}
           aria-pressed={isActive}
           class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer border ${
             isActive
@@ -304,7 +292,7 @@
 
     <!-- Illustration 3×3 タイル -->
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
-      {#each filteredIllustrations as item, index (item.id)}
+      {#each visibleIllustrations as item, index (item.id)}
         <button
           type="button"
           onclick={() => openModal('illustration', index)}
@@ -327,6 +315,33 @@
         </button>
       {/each}
     </div>
+
+    <!-- 下部の もっと見る / 折りたたむ ボタン -->
+    {#if filteredIllustrations.length > INITIAL_COUNT}
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        {#if illustVisibleCount < filteredIllustrations.length}
+          <button
+            type="button"
+            onclick={() => (illustVisibleCount += STEP_COUNT)}
+            class="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/40 px-5 py-2 text-xs sm:text-sm font-bold text-foreground hover:bg-secondary hover:border-[#043c78]/50 dark:hover:border-[#00b3ff]/50 transition-all cursor-pointer"
+          >
+            <span>
+              ▼ もっと見る（あと {filteredIllustrations.length - illustVisibleCount} 枚）
+            </span>
+          </button>
+        {/if}
+
+        {#if illustVisibleCount > INITIAL_COUNT}
+          <button
+            type="button"
+            onclick={() => (illustVisibleCount = INITIAL_COUNT)}
+            class="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2 text-xs sm:text-sm font-bold text-muted-foreground hover:bg-secondary hover:text-foreground transition-all cursor-pointer"
+          >
+            <span>▲ 折りたたむ</span>
+          </button>
+        {/if}
+      </div>
+    {/if}
   </section>
 </div>
 

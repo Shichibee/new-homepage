@@ -1,0 +1,196 @@
+  {
+    id: 'photo-0011',
+    title: '0011', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/0011.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital'],
+  },
+  {
+    id: 'photo-0338',
+    title: '0338', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/0338.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital'],
+  },
+  {
+    id: 'photo-0355',
+    title: '0355', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/0355.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital'],
+  },
+  {
+    id: 'photo-150a2513',
+    title: '150A2513', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A2513.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6 / EF50mm f/1.8 STM',
+    settings: '50mm · F4 · 1/400s · ISO 100',
+    date: '2026.02.08',
+  },
+  {
+    id: 'photo-150a2916',
+    title: '150A2916', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A2916.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6 / EF50mm f/1.8 STM',
+    settings: '50mm · F1.8 · 1/125s · ISO 20000',
+    date: '2026.03.04',
+  },
+  {
+    id: 'photo-150a3921',
+    title: '150A3921', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A3921.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital'],
+  },
+  {
+    id: 'photo-150a3953',
+    title: '150A3953', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A3953.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6 / RF24-105mm F4-7.1 IS STM',
+    settings: '102mm · F7.1 · 1/8000s · ISO 2000',
+    date: '2026.04.18',
+  },
+  {
+    id: 'photo-150a4044',
+    title: '150A4044', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A4044.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6',
+    settings: '0mm · F0 · 1/3200s · ISO 160',
+    date: '2026.04.19',
+  },
+  {
+    id: 'photo-150a4437',
+    title: '150A4437', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A4437.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital'],
+  },
+  {
+    id: 'photo-150a5182',
+    title: '150A5182', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A5182.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital'],
+  },
+  {
+    id: 'photo-150a5278~2',
+    title: '150A5278~2', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A5278~2.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6 / EF50mm f/1.8 STM',
+    settings: '50mm · F2.8 · 1/400s · ISO 100',
+    date: '2026.09.24',
+  },
+  {
+    id: 'photo-150a5737',
+    title: '150A5737', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A5737.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6 / RF24-105mm F4-7.1 IS STM',
+    settings: '105mm · F11 · 1/250s · ISO 200',
+    date: '2026.10.03',
+  },
+  {
+    id: 'photo-150a6035',
+    title: '150A6035', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A6035.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6 / RF24-105mm F4-7.1 IS STM',
+    settings: '65mm · F6.3 · 1/800s · ISO 10000',
+    date: '2026.11.21',
+  },
+  {
+    id: 'photo-150a6048_1',
+    title: '150A6048_1', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A6048_1.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6 / RF24-105mm F4-7.1 IS STM',
+    settings: '85mm · F7.1 · 1/125s · ISO 100',
+    date: '2026.11.29',
+  },
+  {
+    id: 'photo-150a6158',
+    title: '150A6158', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/150A6158.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS R6'],
+    gear: 'EOS R6 / EF70-300mm f/4-5.6 IS II USM',
+    settings: '143mm · F5 · 1/125s · ISO 100',
+    date: '2026.11.29',
+  },
+  {
+    id: 'photo-img_0162',
+    title: 'IMG_0162', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/IMG_0162.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS Kiss M2'],
+    gear: 'EOS Kiss M2 / EF-M22mm f/2 STM',
+    settings: '22mm · F4 · 1/1600s · ISO 200',
+    date: '2025.03.26',
+  },
+  {
+    id: 'photo-img_0258 (1)',
+    title: 'IMG_0258 (1)', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/IMG_0258 (1).jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS Kiss M2'],
+    gear: 'EOS Kiss M2 / EF-M55-200mm f/4.5-6.3 IS STM',
+    settings: '167mm · F6.3 · 1/40s · ISO 100',
+    date: '2025.03.26',
+  },
+  {
+    id: 'photo-img_0305',
+    title: 'IMG_0305', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/IMG_0305.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS Kiss M2'],
+    gear: 'EOS Kiss M2 / EF-M22mm f/2 STM',
+    settings: '22mm · F2 · 1/320s · ISO 125',
+    date: '2025.03.27',
+  },
+  {
+    id: 'photo-img_0535',
+    title: 'IMG_0535', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/IMG_0535.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital'],
+  },
+  {
+    id: 'photo-img_0791',
+    title: 'IMG_0791', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/IMG_0791.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS Kiss M2'],
+    gear: 'EOS Kiss M2 / EF-M55-200mm f/4.5-6.3 IS STM',
+    settings: '200mm · F6.3 · 1/500s · ISO 400',
+    date: '2025.05.05',
+  },
+  {
+    id: 'photo-img_1',
+    title: 'IMG_1', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/IMG_1.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital'],
+  },
+  {
+    id: 'photo-img_9806',
+    title: 'IMG_9806', // ★ タイトルを書き換えてね
+    src: '/gallery/photo/IMG_9806.jpg',
+    caption: '', // ★ ひとこと解説をここに
+    tags: ['Digital', 'EOS Kiss M2'],
+    gear: 'EOS Kiss M2 / EF-M22mm f/2 STM',
+    settings: '22mm · F2.2 · 1/160s · ISO 2000',
+    date: '2025.02.20',
+  },

@@ -21,7 +21,7 @@ parentHref: '/about'
 
 #### レンズ
 
-- EF28-80mm F3.5-5.6II USM
+- EF35-80mm F4-5.6 USM
 - EF50mm F1.8 STM
 - EF70-300mm F4-5.6 IS II USM
 - RF24-105mm F4-7.1 IS STM
