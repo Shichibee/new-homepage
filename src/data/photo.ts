@@ -1,5 +1,21 @@
 import type { GalleryItem } from './gallery';
 
+// サンプル用のダミー画像（すべて自分の画像に差し替えたら消してOK）
+const sampleSvg = (label: string, bg1: string, bg2: string) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${bg1}"/>
+          <stop offset="100%" stop-color="${bg2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="800" fill="url(#g)"/>
+      <circle cx="400" cy="360" r="90" fill="white" fill-opacity="0.22"/>
+      <text x="400" y="510" font-family="sans-serif" font-size="32" font-weight="bold" fill="white" text-anchor="middle">${label}</text>
+    </svg>`
+  )}`;
+
 // ★ 写真コーナーのデータ（public/gallery/photo/ に画像を入れてここに追加）
 export const photoItems: GalleryItem[] = [
   {
@@ -223,7 +239,7 @@ export const photoItems: GalleryItem[] = [
     caption:
       '東京日本橋近くで行われた「ポケモンレジェンズリサーチ」で撮影。数々の伝説モニュメントの中で一番上手く撮れたのがグラードン。後ろにカイオーガがいるのもポイント。', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss 7'],
-    gear: 'Canon EOS Kiss 7/ EF50mm F1.8 STM',
+    gear: 'Canon EOS Kiss 7 / EF50mm F1.8 STM',
     date: '2026.09.28',
   },
   {
@@ -232,7 +248,7 @@ export const photoItems: GalleryItem[] = [
     src: '/gallery/photo/fphoto11(1).jpg',
     caption: '猿島で撮影。穏やかな時間に「立ち入り禁止」をひとつまみ。', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss'],
-    gear: 'Canon EOS Kiss/ EF35-80mm F4-5.6 USM',
+    gear: 'Canon EOS Kiss / EF35-80mm F4-5.6 USM',
     date: '2026.03.09',
   },
   {
@@ -241,7 +257,7 @@ export const photoItems: GalleryItem[] = [
     src: '/gallery/photo/fphoto13.jpg',
     caption: 'Kiss7が届いて、電池を電機屋で自転車で買いに行ってすぐに撮った一枚。', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss 7'],
-    gear: 'Canon EOS Kiss 7/ EF50mm F1.8 STM',
+    gear: 'Canon EOS Kiss 7 / EF50mm F1.8 STM',
     date: '2026.06.06',
   },
   {
@@ -251,7 +267,7 @@ export const photoItems: GalleryItem[] = [
     caption:
       '石川県能登の「ポケモンwithのと里山空港」で撮った一枚。キャラクターモニュメントの「良さ」に、より虜になった。', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss 7'],
-    gear: 'Canon EOS Kiss 7/ EF50mm F1.8 STM',
+    gear: 'Canon EOS Kiss 7 / EF50mm F1.8 STM',
     date: '2026.09.16',
   },
   {
@@ -261,7 +277,7 @@ export const photoItems: GalleryItem[] = [
     caption:
       '野川での秋刀魚焼き大会の合間に撮影した一枚。釣り人おじいちゃんたちは何を話していたんだろう。', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss 7'],
-    gear: 'Canon EOS Kiss 7/ EF50mm F1.8 STM',
+    gear: 'Canon EOS Kiss 7 / EF50mm F1.8 STM',
     date: '2026.11.03',
   },
   {
@@ -271,7 +287,7 @@ export const photoItems: GalleryItem[] = [
     caption:
       '陣馬山→高尾山のソロ登山の道中にみかけた黒猫。自由に闊歩していたところを撮らせてもらった。山にフィルムカメラを持っていくのが初めての試みだったが、とても良い結果となった。', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss 7'],
-    gear: 'Canon EOS Kiss 7/ EF70-300mm f/4-5.6 IS STM USM',
+    gear: 'Canon EOS Kiss 7 / EF70-300mm f/4-5.6 IS STM USM',
     date: '2026.08.26',
   },
   {
@@ -280,7 +296,7 @@ export const photoItems: GalleryItem[] = [
     src: '/gallery/photo/fphoto28(1).jpg',
     caption: '仙台で撮影。なんと、本物の七夕祭りは撮影前日で最終日だった...。', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss 7'],
-    gear: 'Canon EOS Kiss 7/ EF50mm F1.8 STM',
+    gear: 'Canon EOS Kiss 7 / EF50mm F1.8 STM',
     date: '2026.08.10',
   },
   {
@@ -289,7 +305,7 @@ export const photoItems: GalleryItem[] = [
     src: '/gallery/photo/fphoto29(3)~2.jpg',
     caption: '舎人公園にて撮影。小雨が降る中の、しっとりした感じがきちんと写ったと思う', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss 7'],
-    gear: 'Canon EOS Kiss 7/ EF50mm F1.8 STM',
+    gear: 'Canon EOS Kiss 7 / EF50mm F1.8 STM',
     date: '2026.09.28',
   },
   {
@@ -298,7 +314,7 @@ export const photoItems: GalleryItem[] = [
     src: '/gallery/photo/fphoto31(2).jpg',
     caption: '陣馬山山頂で撮影。山頂にそびえる姿が美しい。', // ★ ひとこと解説をここに
     tags: ['Film', 'Canon EOS Kiss 7'],
-    gear: 'Canon EOS Kiss 7/ EF70-300mm f/4-5.6 IS STM USM',
+    gear: 'Canon EOS Kiss 7 / EF70-300mm f/4-5.6 IS STM USM',
     date: '2026.08.26',
   },
   {
